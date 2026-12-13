@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36291862/README.md)
+[README.md](https://github.com/user-attachments/files/36294084/README.md)
 # Security Model Download & LoRA Studio
 
 <img src="sec_model_lora.png" width="96" align="right" alt="program icon">
@@ -7,7 +7,7 @@
 **LoRA 추가 학습(파인 튜닝)** 을 하는 Windows 데스크톱 프로그램입니다.
 GPU 없이 **CPU(+AVX2/MKL)만으로** 동작하도록 설계했으며, 하나의 실행 폴더(exe)로 배포할 수 있습니다.
 
-- 버전: **4.5.5**
+- 버전: **5.0.0**
 - 게시자: **K.S Ju**
 - 대상 환경: Windows 10/11 64-bit, RAM 16GB 이상 (8B LLM 학습은 32GB 권장), 디스크 여유 20GB 이상
 - 빌드 환경: 프로젝트 전용 **Python 3.12.7** 가상환경 (시스템에 설치된 다른 Python 버전과 독립)
@@ -116,7 +116,7 @@ PyTorch_Security_Model\
 
 ```
 build_sec_lora.bat   →   dist\SecModel_LoRA_Studio\SecModel_LoRA_Studio.exe   (프로그램)
-build_installer.bat  →   installer\SecModel_LoRA_Studio_Setup_4.5.5.exe       (설치 파일, 선택)
+build_installer.bat  →   installer\SecModel_LoRA_Studio_Setup_5.0.0.exe       (설치 파일, 선택)
 ```
 
 ### 3.1 프로그램 빌드 (`build_sec_lora.bat`)
@@ -144,12 +144,12 @@ exe 와 설치 파일(Setup.exe)의 **속성 > 자세히** 탭에 표시되는 �
 |---|---|
 | CompanyName (회사) | K.S Ju |
 | FileDescription (파일 설명) | Security Model LoRA Studio |
-| FileVersion (파일 버전) | 4.5.5.0 (= 프로그램 버전) |
+| FileVersion (파일 버전) | 5.0.0.0 (= 프로그램 버전) |
 | InternalName (내부 이름) | SecModel_LoRA_Studio |
 | LegalCopyright (저작권) | K.S Ju |
 | OriginalFilename (원래 파일 이름) | SecModel_LoRA_Studio |
 | ProductName (제품 이름) | SecModel-LoRA-Studio |
-| ProductVersion (제품 버전) | 4.5.5.0 (= 프로그램 버전) |
+| ProductVersion (제품 버전) | 5.0.0.0 (= 프로그램 버전) |
 
 - **FileVersion / ProductVersion** 은 `sec_model_lora_gui.py` 의 `APP_VERSION` 을 4자리로 바꾼 값입니다. 빌드할 때 `version_info.txt` 의 버전이 다르면 **자동으로 맞춰 다시 작성**합니다(다른 값은 그대로 유지).
 - 회사·설명 등을 바꾸려면 `version_info.txt` 의 `StringStruct('이름', '값')` 만 고치고 다시 빌드하세요.
@@ -298,13 +298,13 @@ powershell -ExecutionPolicy Bypass -File build_installer.ps1 -SignToolCmd 'signt
 
 ```bat
 :: 현재 사용자, 화면 없이 설치
-SecModel_LoRA_Studio_Setup_4.5.5.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+SecModel_LoRA_Studio_Setup_5.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 
 :: 모든 사용자 (관리자 명령 프롬프트에서)
-SecModel_LoRA_Studio_Setup_4.5.5.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS
+SecModel_LoRA_Studio_Setup_5.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS
 
 :: 설치 폴더 지정, 바탕화면 아이콘 포함, 설치 로그 저장
-SecModel_LoRA_Studio_Setup_4.5.5.exe /SILENT /DIR="D:\Apps\SecModel" /TASKS="desktopicon" /LOG="setup.log"
+SecModel_LoRA_Studio_Setup_5.0.0.exe /SILENT /DIR="D:\Apps\SecModel" /TASKS="desktopicon" /LOG="setup.log"
 
 :: 무인 제거 (설정·로그 삭제 질문 없이 제거, 설정은 유지)
 "%LOCALAPPDATA%\Programs\SecModel LoRA Studio\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES
@@ -418,9 +418,9 @@ Inno Setup(과 NSIS) 은 **Setup.exe** 형식의 설치 파일을 만듭니다. 
 
 | 항목 | 형식 | 예 |
 |---|---|---|
-| Tag | `SecModel-LoRA-Studio-v<버전>` | `SecModel-LoRA-Studio-v4.5.5` |
-| Title | `v<버전>` | `v4.5.5` |
-| 첨부 파일 | `build_installer.bat` 으로 만든 설치 파일 | `SecModel_LoRA_Studio_Setup_4.5.5.exe` |
+| Tag | `SecModel-LoRA-Studio-v<버전>` | `SecModel-LoRA-Studio-v5.0.0` |
+| Title | `v<버전>` | `v5.0.0` |
+| 첨부 파일 | `build_installer.bat` 으로 만든 설치 파일 | `SecModel_LoRA_Studio_Setup_5.0.0.exe` |
 
 - 버전은 Tag 에서 읽고, Tag 형식이 다르면 Title 에서 읽습니다. 숫자 단위로 비교합니다(예: 4.5.10 > 4.5.9).
 - 초안(Draft)과 사전 배포(Pre-release)는 무시합니다.
@@ -569,6 +569,43 @@ run.bat api --port 8765        &  rem POST http://127.0.0.1:8765/analyze  {"log"
 - 체크박스·스크롤바·숫자 입력 위/아래 버튼의 체크 표시와 화살표는 `ui\icons\*.png` 를 사용합니다. 파일이 없으면 색상만으로 표시됩니다(빌드 자가 테스트는 누락을 오류로 알림).
 - 수정 후 `build_sec_lora.bat` 으로 다시 빌드하면 exe 에 반영됩니다 (`ui` 폴더는 exe 의 `_internal\ui` 로 포함). 빌드 자가 테스트가 .ui 로 실제 화면을 만들어 보고 문제를 검출합니다.
 
+### 4.8 단축키
+
+| 키 | 동작 |
+|---|---|
+| `Ctrl+1` ~ `Ctrl+5` | 탭 이동 (보안 모델 선택 · 파인 튜닝 설정 · 추가 학습 · 모델 테스트 · 보안 프로그램 생성) |
+| `F5` | 현재 탭의 목록 새로고침 |
+| `Ctrl+L` | 하단 로그 지우기 (파일 로그는 유지) |
+| `Ctrl+Shift+L` | 로그 폴더 열기 |
+| `F1` | 프로그램 정보 · 단축키 · 설정 파일 위치 |
+
+작업 중에는 창 제목에 `[45%]` 처럼 진행률이 표시되어, 최소화하거나 다른 창을 보고 있어도 작업 표시줄에서 확인할 수 있습니다.
+다른 창을 사용하는 동안 작업이 끝나면 작업 표시줄 아이콘이 깜빡여 알려 줍니다.
+
+### 4.9 사용자 설정 파일 (`studio_config.json`)
+
+처음 실행하면 `%LOCALAPPDATA%\SecModelStudio\studio_config.json` 이 기본값으로 만들어집니다. 값을 고친 뒤 프로그램을 다시 실행하면 적용됩니다.
+허용 범위를 벗어나거나 형식이 잘못된 값은 무시하고 기본값을 사용합니다.
+
+| 키 | 기본값 | 허용 범위 | 의미 |
+|---|---|---|---|
+| `log_retention_days` | 30 | 1 ~ 3650 | 세션 로그(`logs\studio_*.log`) 보관 일수. 지난 로그는 시작 시 자동 삭제 |
+| `log_view_max_lines` | 20000 | 1000 ~ 500000 | 화면 로그 최대 줄 수 (넘으면 오래된 줄부터 화면에서만 정리) |
+| `catalog_timeout_sec` | 120 | 20 ~ 1800 | 모델 목록 조회 제한 시간 |
+| `dataset_timeout_sec` | 900 | 60 ~ 7200 | 공식 데이터셋 갱신 제한 시간 |
+| `dataset_parallel` | 4 | 1 ~ 8 | 공식 데이터셋 동시 다운로드 수 (사내망이 느리면 1~2 권장) |
+| `update_check_timeout_sec` | 20 | 5 ~ 300 | 프로그램 업데이트 확인 제한 시간 |
+
+### 4.10 명령줄 옵션
+
+| 옵션 | 동작 |
+|---|---|
+| `SecModel_LoRA_Studio.exe --version` | 버전 표시 |
+| `SecModel_LoRA_Studio.exe --diag` | 진단 보고서(`diagnostics_<날짜>.txt`)를 설정 폴더에 저장. OS·패키지 버전·하드웨어·폴더 상태·최근 오류 로그 포함, **토큰·비밀번호는 가림** |
+| `SecModel_LoRA_Studio.exe --selftest` | 자가 테스트 (빌드 검증용) |
+
+프로그램은 **한 번에 하나만** 실행됩니다. 이미 실행 중이면 안내 후 종료합니다 (설정·캐시·로그가 서로 덮어써지는 것을 방지).
+
 ## 5. 학습 데이터 형식 (JSONL)
 
 한 줄에 JSON 객체 하나. UTF-8 (BOM 허용). JSON 배열(`[...]`) 파일도 읽을 수 있습니다.
@@ -698,6 +735,15 @@ tok = AutoTokenizer.from_pretrained(r"D:\SecModels\Foundation-Sec-8B-Instruct_lo
 **프로그램 업데이트**
 - 지정한 GitHub 저장소의 Release 정보만 조회, 첨부 파일은 해당 저장소 주소·GitHub 다운로드 서버만 허용
 - 크기·SHA-256 검증 실패 시 파일 삭제, 설치 실행은 사용자 확인 후에만
+- 설치 실행 직전 **Windows 디지털 서명(Authenticode)** 확인: 서명 손상·변조(HashMismatch 등)는 실행 차단, 서명 없음·다른 게시자는 경고 후 기본값 '아니요'
+
+**비밀값 보호 (v5.0)**
+- 화면 로그·세션 로그·저장한 로그·오류 메시지·충돌 로그에서 HF 토큰(`hf_…`), GitHub 토큰, `Bearer`/`token=` 값, 프록시 비밀번호(`http://사용자:비밀번호@…`)를 자동으로 `***` 처리
+- 프록시 주소에 계정이 들어 있으면 **비밀번호는 저장하지 않고** 주소만 기억 (다음 실행 시 계정 부분을 다시 입력)
+
+**저장 안정성 (v5.0)**
+- 모델 메타·학습 정보·카탈로그 캐시·데이터셋 목록·테스트 보고서·설정 파일은 임시 파일에 쓴 뒤 교체(원자적 저장) → 저장 중 강제 종료·전원 차단에도 기존 파일이 깨지지 않음
+- 런타임·충돌 로그는 5MB 를 넘으면 `.1` 로 교체, 세션 로그는 보관 기간이 지나면 삭제
 
 **모델 테스트**
 - 실제 공격 트래픽·익스플로잇 생성 없음: 탐지 시그니처 수준의 합성 로그 한 줄만 사용
@@ -740,6 +786,7 @@ JSON Table 로 공식 데이터를 편집해 다른 파일로 저장한 경우�
 
 | 버전 | 내용 |
 |---|---|
+| 5.0.0 | **보안**: 로그·메시지의 토큰·프록시 비밀번호 자동 가림, 프록시 비밀번호 저장 안 함, 업데이트 설치 파일 디지털 서명(Authenticode) 확인·변조 시 실행 차단. **신뢰성**: 상태 파일 원자적 저장, 중복 실행 방지(단일 인스턴스), 로그 보관 기간·크기 관리, 진단 보고서(`--diag`). **안정성**: 화면 로그 줄 수 제한(장시간 학습 시 화면 멈춤 방지). **신속성**: 공식 데이터셋 4종 동시 다운로드. **확장성**: `studio_config.json` 으로 제한 시간·보관 기간·동시 다운로드 수 조정, `--version`. **편의성**: 단축키(Ctrl+1~5, F5, Ctrl+L, Ctrl+Shift+L, F1 정보), 창 제목 진행률, 완료 시 작업 표시줄 알림. 파일 속성 5.0.0.0 |
 | 4.5.5 | 모델 업데이트 진행률 표시 수정(모델 목록 30% + 공식 데이터셋 70% 통합 진행률·작업 내용). 오래 걸리는 모든 작업(다운로드·학습·모델 테스트·프로그램 생성·실행 테스트·모델 업데이트·하드웨어 재분석·업데이트 확인)에 진행률·작업 내용 표시 → 완료 메시지 → 확인 시 0%·작업 내용 지움. 마우스 휠 보호(입력 컨트롤은 클릭한 뒤에만 휠로 값 변경, 그 외에는 화면 스크롤). 보안 모델 선택 탭: 분류 목록 높이 +1cm(3개 항목 모두 표시), 세부 모델 목록 -1cm. 프로그램 아이콘 배경(어두운 사각형)을 투명으로 변경 |
 | 4.5.4 | 파일 속성 `version_info.txt` 추가(회사 K.S Ju, 제품 SecModel-LoRA-Studio, 버전 4.5.4.0 등) → exe 와 Inno Setup 설치 파일에 동일 적용, 빌드 시 APP_VERSION 과 자동 동기화. 메인 창 오른쪽 위 주황색 **프로그램 업데이트** 버튼(GitHub Release 확인 → 다운로드 창 / "현재 버전이 최신입니다!") |
 | 4.5.3 | 보안 모델 선택 탭 좌/우 독립 스크롤. '하드웨어 재분석 + 추천값 적용' 버튼을 파인 튜닝 설정 탭의 '추천값 다시 적용' 앞으로 이동(두 버튼 각 절반 폭), '모델 업데이트' 버튼은 메인 창 우측 상단 끝. 하단 로그 영역 약 1cm 축소(최소 152px) |
