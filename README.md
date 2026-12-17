@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36294084/README.md)
+[README.md](https://github.com/user-attachments/files/36483968/README.md)
 # Security Model Download & LoRA Studio
 
 <img src="sec_model_lora.png" width="96" align="right" alt="program icon">
@@ -7,7 +7,7 @@
 **LoRA 추가 학습(파인 튜닝)** 을 하는 Windows 데스크톱 프로그램입니다.
 GPU 없이 **CPU(+AVX2/MKL)만으로** 동작하도록 설계했으며, 하나의 실행 폴더(exe)로 배포할 수 있습니다.
 
-- 버전: **5.0.0**
+- 버전: **6.1.0**
 - 게시자: **K.S Ju**
 - 대상 환경: Windows 10/11 64-bit, RAM 16GB 이상 (8B LLM 학습은 32GB 권장), 디스크 여유 20GB 이상
 - 빌드 환경: 프로젝트 전용 **Python 3.12.7** 가상환경 (시스템에 설치된 다른 Python 버전과 독립)
@@ -116,7 +116,7 @@ PyTorch_Security_Model\
 
 ```
 build_sec_lora.bat   →   dist\SecModel_LoRA_Studio\SecModel_LoRA_Studio.exe   (프로그램)
-build_installer.bat  →   installer\SecModel_LoRA_Studio_Setup_5.0.0.exe       (설치 파일, 선택)
+build_installer.bat  →   installer\SecModel_LoRA_Studio_Setup_6.1.0.exe       (설치 파일, 선택)
 ```
 
 ### 3.1 프로그램 빌드 (`build_sec_lora.bat`)
@@ -144,12 +144,12 @@ exe 와 설치 파일(Setup.exe)의 **속성 > 자세히** 탭에 표시되는 �
 |---|---|
 | CompanyName (회사) | K.S Ju |
 | FileDescription (파일 설명) | Security Model LoRA Studio |
-| FileVersion (파일 버전) | 5.0.0.0 (= 프로그램 버전) |
+| FileVersion (파일 버전) | 6.1.0.0 (= 프로그램 버전) |
 | InternalName (내부 이름) | SecModel_LoRA_Studio |
 | LegalCopyright (저작권) | K.S Ju |
 | OriginalFilename (원래 파일 이름) | SecModel_LoRA_Studio |
 | ProductName (제품 이름) | SecModel-LoRA-Studio |
-| ProductVersion (제품 버전) | 5.0.0.0 (= 프로그램 버전) |
+| ProductVersion (제품 버전) | 6.1.0.0 (= 프로그램 버전) |
 
 - **FileVersion / ProductVersion** 은 `sec_model_lora_gui.py` 의 `APP_VERSION` 을 4자리로 바꾼 값입니다. 빌드할 때 `version_info.txt` 의 버전이 다르면 **자동으로 맞춰 다시 작성**합니다(다른 값은 그대로 유지).
 - 회사·설명 등을 바꾸려면 `version_info.txt` 의 `StringStruct('이름', '값')` 만 고치고 다시 빌드하세요.
@@ -298,13 +298,13 @@ powershell -ExecutionPolicy Bypass -File build_installer.ps1 -SignToolCmd 'signt
 
 ```bat
 :: 현재 사용자, 화면 없이 설치
-SecModel_LoRA_Studio_Setup_5.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+SecModel_LoRA_Studio_Setup_6.1.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 
 :: 모든 사용자 (관리자 명령 프롬프트에서)
-SecModel_LoRA_Studio_Setup_5.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS
+SecModel_LoRA_Studio_Setup_6.1.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS
 
 :: 설치 폴더 지정, 바탕화면 아이콘 포함, 설치 로그 저장
-SecModel_LoRA_Studio_Setup_5.0.0.exe /SILENT /DIR="D:\Apps\SecModel" /TASKS="desktopicon" /LOG="setup.log"
+SecModel_LoRA_Studio_Setup_6.1.0.exe /SILENT /DIR="D:\Apps\SecModel" /TASKS="desktopicon" /LOG="setup.log"
 
 :: 무인 제거 (설정·로그 삭제 질문 없이 제거, 설정은 유지)
 "%LOCALAPPDATA%\Programs\SecModel LoRA Studio\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES
@@ -418,9 +418,9 @@ Inno Setup(과 NSIS) 은 **Setup.exe** 형식의 설치 파일을 만듭니다. 
 
 | 항목 | 형식 | 예 |
 |---|---|---|
-| Tag | `SecModel-LoRA-Studio-v<버전>` | `SecModel-LoRA-Studio-v5.0.0` |
-| Title | `v<버전>` | `v5.0.0` |
-| 첨부 파일 | `build_installer.bat` 으로 만든 설치 파일 | `SecModel_LoRA_Studio_Setup_5.0.0.exe` |
+| Tag | `SecModel-LoRA-Studio-v<버전>` | `SecModel-LoRA-Studio-v6.1.0` |
+| Title | `v<버전>` | `v6.1.0` |
+| 첨부 파일 | `build_installer.bat` 으로 만든 설치 파일 | `SecModel_LoRA_Studio_Setup_6.1.0.exe` |
 
 - 버전은 Tag 에서 읽고, Tag 형식이 다르면 Title 에서 읽습니다. 숫자 단위로 비교합니다(예: 4.5.10 > 4.5.9).
 - 초안(Draft)과 사전 배포(Pre-release)는 무시합니다.
@@ -555,6 +555,63 @@ run.bat api --port 8765        &  rem POST http://127.0.0.1:8765/analyze  {"log"
 - 생성된 프로그램도 **탐지·분석·보고만** 합니다. 방어 조치는 권고안과 전 줄 주석 처리된 `proposed_defense_actions.ps1` 로만 저장되고, 로컬 API 는 `127.0.0.1` 에서만 열리며, 감시는 읽기 전용입니다.
 - Studio 가 생성하지 않은 `.py` 를 실행하려 하면 확인을 받습니다.
 - IDS 모델은 초기 상태가 미학습입니다. `train` 을 먼저 실행하세요 (학습 전 모델은 `.pt.bak` 로 백업).
+- 결과·경보·보정값은 **쓰기 가능한 폴더**에 저장됩니다: 프로그램(또는 실행 파일) 폴더가 쓰기 불가(예: `Program Files`)이면
+  `%LOCALAPPDATA%\SecPrograms\<프로그램 이름>` 을 사용하고, 보정·학습 결과는 `config.local.json` · `model\` 에 따로 저장합니다(설치 폴더는 변경하지 않음).
+- 잘못된 입력은 추적 정보 없이 `[입력 오류]` 와 종료 코드 **2**, 내부 오류는 `[내부 오류]` 와 코드 **1** 로 끝납니다 (`SECPROG_DEBUG=1` 이면 상세 추적 출력).
+
+#### 4.6.1 전문 보안 기능 테스트 (오른쪽 **전문 보안 기능 테스트** 탭)
+
+'코드·실행 테스트' 탭에서 고른 프로그램을 **격리된 사본**에서 자동으로 시험합니다. 원본 프로그램·모델·설정은 바뀌지 않으며,
+입력은 모두 합성 데이터입니다(실제 공격 트래픽·시스템 변경 없음, API 시험은 127.0.0.1 에서만).
+
+| 분류 | 테스트 | 확인 내용 |
+|---|---|---|
+| 기본 동작 | 자가 진단 | 모델 로드·판정 |
+| 탐지 성능 | 위협 시나리오별 탐지율·정확도 | 정확도·탐지율·정밀도·F1·오탐률, 시나리오별 재현율 |
+| 탐지 성능 | 정상 로그 오탐률 | 정상 업무 로그에서 잘못된 경보 비율 |
+| 탐지 성능 | 회피 변형 탐지 | 대소문자·공백/탭·URL 인코딩·잡음 접두어 변형 후 탐지 유지율 |
+| 강건성 | 비정상 입력 내성 | 빈 파일·바이너리·200KB 한 줄·CP949·제어 문자·CRLF·한글 경로 |
+| 강건성 | 표준 입력 처리 | `--input -` 파이프 입력 |
+| 성능 | 대량 로그 처리 속도 | 건당 평균·p95 지연, 처리량 |
+| 출력 보안 | CSV 수식 주입 방지 | `=,+,-,@` 로 시작하는 셀 무력화 |
+| 출력 보안 | 방어 조치 계획 안전성 | 권고(RECOMMENDATION)만 기록, 명령 초안 전 줄 주석, 실행 파일 미생성 |
+| 보고 | 인시던트 보고서 | 필수 항목·안전 고지 |
+| 실시간 감시 | 감시·로그 교체·읽기 전용 | 추가된 공격 경보, 로그 교체(잘림) 감지, 감시 파일 무변경 |
+| API 보안 | 로컬 API 보안 검증 (13항목) | 127.0.0.1 전용, Host 헤더(DNS 리바인딩) 차단, 크기(64KB)·건수(100) 제한, 잘못된 JSON·형식·음수 길이 거부, 서버 정보 미노출, 오류 후 서버 유지 |
+| 웹 보안 | WAF 차단 후보 정확도 | SQLi·XSS(인코딩 변형 포함) 공격 IP 재현율, 정상 IP 오차단 |
+| 지식 검색 | 보안 DB 검색 | 자기 검색 적중률, 초장문·특수문자·한글·빈 검색어 |
+| 생성형 | 보안 Q&A | 응답 생성 |
+| IDS | 플로우 탐지·비정상 CSV·대량 처리·격리 학습·임계값 보정·감시·보고서 | 정확도·오탐률, 빈 파일·NaN·열 불일치, 처리량, 학습 전후 비교, 보정 후 오탐률 |
+
+- 프로그램의 분류(LLM·경량·IDS)와 기능에 맞는 테스트만 표시됩니다. **시험 강도**(시나리오당 2·5·12건)와 테스트당 제한 시간을 정할 수 있습니다.
+- 결과: **PASS** 정상 · **WARN** 동작은 정상이나 탐지 성능 개선 필요 · **FAIL** 기능 결함 또는 보안 위반 · **ERROR** 시험 실행 오류.
+- 보고서: `<프로그램>\results\func_tests\<날짜>\func_test_report.md` · `.json` ([보고서 열기]).
+- v6.0 이전에 생성한 프로그램은 CSV 수식 주입·API 검증·로그 교체 시험에서 FAIL 이 나올 수 있습니다. 다시 생성하면 강화된 코드가 적용됩니다.
+
+#### 4.6.2 배포 패키지 (오른쪽 **배포 패키지** 탭)
+
+생성된 프로그램에 **선택한 보안 DB(JSONL)** 를 함께 묶어 다른 PC 에 배포할 실행 파일을 만듭니다.
+
+| 형식 | 결과 | 비고 |
+|---|---|---|
+| 단일 폴더 (onedir) | `<출력>\onedir\<이름>\<이름>.exe` + `_internal\` | 가장 빠르게 실행, 권장 |
+| 단일 파일 (onefile) | `<출력>\onefile\<이름>.exe` | 실행할 때마다 임시 폴더에 풀림. 1.5GB 넘는 모델은 옵션에 따라 실행 파일 옆 `model\` 로 분리 |
+| 설치 파일 (Inno Setup) | `<출력>\installer\<이름>_Setup_<버전>.exe` | onedir 기반, 사용자 단위 설치(관리자 선택 가능), 시작 메뉴에 명령 창·자가 진단·제거. 1.9GB 초과 시 분할(.bin) |
+
+1. **패키징 환경 확인·준비**: PyInstaller 가 있는 Python 3.10~3.13 을 찾습니다. 없으면 `%LOCALAPPDATA%\SecModelStudio\packager` 에 전용 환경을 만듭니다
+   (PC 에 Python 이 없으면 nuget.org 공식 Python 3.12.7 을 받아 **Python Software Foundation 디지털 서명**을 확인). torch·transformers 등은 **Studio 와 같은 버전**으로 설치합니다(수 GB, 인터넷 필요).
+2. 형식, **보안 DB**(프로그램 동봉 파일·공식 데이터셋·직접 추가한 JSONL), 패키지 이름·버전·출력 폴더를 정하고 **[배포 패키지 만들기]**.
+3. 완료 후 각 실행 파일로 **자가 진단**을 실행하고, `package_manifest.json` 에 결과 경로·크기·SHA-256 과 보안 DB 목록을 기록합니다.
+4. **패키징 로그 저장**: **[패키징 로그를 파일로 저장]**(기본 켜짐)이면 진행 기록 전체(PyInstaller 출력·자가 진단 출력·오류 포함)를
+   `<로그 폴더>\package_<이름>_<버전>_<날짜_시각>.log` (UTF-8) 로 저장합니다. **로그 폴더**를 비우면 `<출력>\logs\` 에 저장하며,
+   프로그램 폴더 안은 지정할 수 없습니다(다음 패키징 때 함께 묶이는 것 방지). 실패·취소 때도 그때까지의 기록과 결과가 남고,
+   로그 경로는 완료 메시지와 `package_manifest.json` 의 `log_file` 에 기록됩니다. **[로그 폴더 열기]** 로 바로 열 수 있습니다.
+   로그 폴더·저장 여부는 다음 실행 때도 유지되며, 토큰·비밀번호 등 비밀값은 가려서 기록합니다.
+
+- 보안 DB 는 패키지의 `knowledge\` 에 들어가며 `db_manifest.json`(파일별 건수·SHA-256)과 출처 고지(`NOTICE.txt`)가 함께 포함됩니다. 직접 추가한 JSONL 은 형식을 먼저 검사합니다.
+- 원본 경로를 참조하던 모델은 패키지 안으로 복사되어 다른 PC 에서도 동작합니다.
+- 실행 파일 속성: 회사 K.S Ju, 제품 이름 = 패키지 이름, 버전 = 입력한 버전.
+- Inno Setup 6 이 없으면 설치 스크립트(`.iss`)만 만들어집니다. `studio_config.json` 의 `iscc_path`, `packager_python` 으로 위치를 직접 지정할 수 있습니다.
 
 ### 4.7 화면(.ui) 편집
 
@@ -595,6 +652,8 @@ run.bat api --port 8765        &  rem POST http://127.0.0.1:8765/analyze  {"log"
 | `dataset_timeout_sec` | 900 | 60 ~ 7200 | 공식 데이터셋 갱신 제한 시간 |
 | `dataset_parallel` | 4 | 1 ~ 8 | 공식 데이터셋 동시 다운로드 수 (사내망이 느리면 1~2 권장) |
 | `update_check_timeout_sec` | 20 | 5 ~ 300 | 프로그램 업데이트 확인 제한 시간 |
+| `packager_python` | (빈 값) | 존재하는 파일 | 배포 패키지 빌드에 쓸 `python.exe` (비우면 자동 탐색·전용 환경) |
+| `iscc_path` | (빈 값) | 존재하는 파일 | Inno Setup 6 `ISCC.exe` (비우면 자동 탐색) |
 
 ### 4.10 명령줄 옵션
 
@@ -726,6 +785,14 @@ tok = AutoTokenizer.from_pretrained(r"D:\SecModels\Foundation-Sec-8B-Instruct_lo
 - 내려받은 Python 의 Python Software Foundation 디지털 서명 검증, SHA-256 기록
 - pip 은 가상환경 밖에 설치할 수 없도록 차단 (`PIP_REQUIRE_VIRTUALENV`)
 
+**생성된 보안 프로그램 (v6.0 강화)**
+- 로컬 API: 127.0.0.1 전용, Host 헤더 검증(DNS 리바인딩 차단), 요청 64KB·100건 제한, 형식·길이 검증, 느린 연결 15초 제한, 서버 버전 미노출, `nosniff`·`no-store`
+- CSV 결과의 수식 주입 방지, 감시는 읽기 전용·로그 교체 대응, 결과는 쓰기 가능한 사용자 폴더(설치 폴더 변경 없음)
+- 전문 보안 기능 테스트는 격리 사본·합성 데이터로만 수행
+
+**배포 패키지**
+- 빌드는 별도 Python 환경에서 수행 (Studio·시스템 Python 변경 없음), 내려받은 Python 은 디지털 서명 확인, 결과물 SHA-256 기록
+
 **프로그램**
 - `.pt` 파일은 `torch.load(weights_only=True)` 로만 읽어 임의 코드 실행 차단
 - HF 토큰은 디스크·설정에 저장하지 않음
@@ -786,6 +853,9 @@ JSON Table 로 공식 데이터를 편집해 다른 파일로 저장한 경우�
 
 | 버전 | 내용 |
 |---|---|
+| 6.1.0 | **배포 패키지 오류 수정**: 인코더·LLM 보안 프로그램의 실행 파일 자가 진단이 `Cannot load dependency data, is kernels correctly installed?` (코드 2) 로 실패하던 문제 수정 — 패키징 시 kernels 패키지(데이터 파일·네이티브 모듈)와 메타데이터를 함께 수집하고, 실행 파일 시작 시 Hub 커널을 비활성화하는 런타임 훅 추가. **생성 코드 강화**: Hub 커널 기본 비활성화(`USE_HUB_KERNELS=NO`, 오프라인·CPU 추론에 불필요), kernels 를 불러올 수 없으면 자동 비활성화 후 계속 실행, 파이프·파일 출력 시 UTF-8 로 기록(Windows 에서 자가 진단·실행 테스트 출력의 한글 깨짐 해결). **Studio**: 하위 프로세스 출력 UTF-8/코드 페이지 자동 판별, 자가 진단 실패 시 원인 줄을 진행 기록에 표시. **패키징 로그 저장**: 배포 패키지 진행 기록 전체를 지정 폴더(기본 `<출력>\logs`)에 .log 파일로 저장, 로그 폴더 열기 버튼, 실패·취소 시에도 기록 보존, 실패 시 임시 스테이징 폴더 정리. 파일 속성 6.1.0.0 |
+| 6.0.1 | **화면 수정**: '모델 테스트'·'보안 프로그램 생성' 탭의 좌측 작업 창 폭을 실제 글꼴·화면 배율(DPI) 기준으로 자동 계산해, 창 안의 컨트롤(콤보박스·버튼·체크박스·숫자 입력)이 잘려 보이지 않도록 수정. 글꼴·DPI 변경, 다른 모니터로 이동 시 자동 재계산. 모델 선택 콤보 최소 폭 축소. 파일 속성 6.0.1.0 |
+| 6.0.0 | **전문 보안 기능 테스트**(22종: 탐지율·오탐·회피 변형·비정상 입력·표준 입력·처리 속도·CSV 수식 주입·방어 계획 안전성·보고서·실시간 감시/로그 교체·API 보안 13항목·WAF·보안 DB 검색·Q&A, IDS 플로우 탐지·비정상 CSV·대량 처리·격리 학습·임계값 보정·감시·보고서), 격리 사본 실행·PASS/WARN/FAIL 판정·보고서. **배포 패키지**: 선택한 보안 DB 를 묶어 단일 폴더·단일 파일 실행 파일, Inno Setup 설치 파일 생성(전용 패키징 환경 자동 준비, 자가 진단, SHA-256 기록). **생성 코드 강화**: 쓰기 가능한 결과 폴더·보정값 분리 저장, API Host 검증·길이/형식 검증·시간 제한, CSV 수식 주입 방지, 감시 로그 교체 대응, NaN·빈 CSV 처리, 오류 종료 코드 정리. 창 모드 exe 표준 입력 지원. 파일 속성 6.0.0.0 |
 | 5.0.0 | **보안**: 로그·메시지의 토큰·프록시 비밀번호 자동 가림, 프록시 비밀번호 저장 안 함, 업데이트 설치 파일 디지털 서명(Authenticode) 확인·변조 시 실행 차단. **신뢰성**: 상태 파일 원자적 저장, 중복 실행 방지(단일 인스턴스), 로그 보관 기간·크기 관리, 진단 보고서(`--diag`). **안정성**: 화면 로그 줄 수 제한(장시간 학습 시 화면 멈춤 방지). **신속성**: 공식 데이터셋 4종 동시 다운로드. **확장성**: `studio_config.json` 으로 제한 시간·보관 기간·동시 다운로드 수 조정, `--version`. **편의성**: 단축키(Ctrl+1~5, F5, Ctrl+L, Ctrl+Shift+L, F1 정보), 창 제목 진행률, 완료 시 작업 표시줄 알림. 파일 속성 5.0.0.0 |
 | 4.5.5 | 모델 업데이트 진행률 표시 수정(모델 목록 30% + 공식 데이터셋 70% 통합 진행률·작업 내용). 오래 걸리는 모든 작업(다운로드·학습·모델 테스트·프로그램 생성·실행 테스트·모델 업데이트·하드웨어 재분석·업데이트 확인)에 진행률·작업 내용 표시 → 완료 메시지 → 확인 시 0%·작업 내용 지움. 마우스 휠 보호(입력 컨트롤은 클릭한 뒤에만 휠로 값 변경, 그 외에는 화면 스크롤). 보안 모델 선택 탭: 분류 목록 높이 +1cm(3개 항목 모두 표시), 세부 모델 목록 -1cm. 프로그램 아이콘 배경(어두운 사각형)을 투명으로 변경 |
 | 4.5.4 | 파일 속성 `version_info.txt` 추가(회사 K.S Ju, 제품 SecModel-LoRA-Studio, 버전 4.5.4.0 등) → exe 와 Inno Setup 설치 파일에 동일 적용, 빌드 시 APP_VERSION 과 자동 동기화. 메인 창 오른쪽 위 주황색 **프로그램 업데이트** 버튼(GitHub Release 확인 → 다운로드 창 / "현재 버전이 최신입니다!") |
